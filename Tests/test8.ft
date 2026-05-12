@@ -1,0 +1,33 @@
+# Test 11: Reservation station pressure
+# Purpose:
+#   - Uses more ADD/SUB instructions than there are ADD/SUB reservation stations at once
+#   - Helps check that issue stalls when no matching reservation station is available
+#   - Also tests multiple independent arithmetic instructions
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+HARDWARE
+LOAD 2 8
+STORE 2 8
+BEQ 2 1
+CALLRET 1 1
+ADDSUB 1 2
+AND 2 1
+MUL 1 8
+ENDHARDWARE
+
+START 0
+
+MEM 0 1
+MEM 1 2
+MEM 2 3
+
+PROGRAM
+LOAD R1, 0(R0)
+LOAD R2, 1(R0)
+LOAD R3, 2(R0)
+ADD R4, R1, R2
+ADD R5, R2, R3
+SUB R6, R5, R4
+STORE R6, 3(R0)
+END

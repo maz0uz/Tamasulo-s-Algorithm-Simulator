@@ -1,0 +1,34 @@
+May 2: Started Project 2 and planned the simulator architecture
+	Read the project specification and agreed on file responsibilities with the team
+	Sketched the per-cycle simulation loop structure with issue, start, advance, and write-back sub-steps
+	Created the initial Simulator.h with private fields for memory, registers, reservation stations, the dynamic instruction log, and performance counters
+
+May 3: Implemented reservation station initialization and issue logic
+	Implemented initStations to build reservation stations based on HardwareConfig counts
+	Implemented issueOneInstruction including operand forwarding via fillOperand and tag linking for pending results
+	Added always-not-taken PC advancement for BEQ on issue
+
+May 6: Worked on execution and write-back logic
+	Implemented startReadyExecutions with canStart checks for operand readiness and older unresolved control blocking
+	Implemented advanceExecutions to decrement remaining cycle counters and flag execDone
+	Implemented performOneWriteBack to select the oldest completed instruction and broadcast via writeRegisterAndBroadcast
+
+May 7: Worked on control instruction handling and flush logic
+	Implemented CALL write-back to update R1 and redirect the PC
+	Implemented RET write-back to redirect the PC to the current R1 value
+	Implemented flushYoungerThan to mark all dynamic instructions with a higher ID as flushed and clear their reservation stations
+
+May 8: Worked on memory and load-store hazard handling
+	Implemented computeResult for LOAD and STORE including effective address calculation
+	Implemented memoryHazardBlocks to prevent a load or store from starting if an older memory instruction has an unresolved address that could alias
+	Implemented updateVisibleMemoryAddresses to track which addresses have been committed by completed stores
+
+May 10: Worked on printReport and Test 3
+	Implemented printReport to produce the instruction timing table, metrics section, final register file, and data memory snapshot
+	Created test3_call_ret_loop_labels.ft with CALL, RET, a BEQ-based loop, and multiple symbolic labels
+	Traced the expected iteration count and final accumulator value manually and confirmed the simulator output matched
+
+May 12: Debugging and final submission
+	Debugged an off-by-one in the BEQ offset encoding where label-based targets were producing wrong addresses for backward jumps
+	Verified all three test outputs and confirmed correctness of register files and memory snapshots
+	Wrote the simulator implementation and Test 3 result sections of the report

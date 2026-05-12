@@ -1,0 +1,20 @@
+# Test 4: Load/store dependency and arithmetic after load
+# Purpose:
+#   - Tests LOAD, STORE, ADD, SUB
+#   - Creates RAW dependencies: R1 and R2 must be ready before ADD
+#   - Stores final result to memory address 12
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 10 4
+MEM 11 9
+
+PROGRAM
+LOAD R1, 10(R0)
+LOAD R2, 11(R0)
+ADD R3, R1, R2
+SUB R4, R3, R1
+STORE R4, 12(R0)
+END

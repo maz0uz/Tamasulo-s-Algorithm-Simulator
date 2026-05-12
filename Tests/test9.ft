@@ -1,0 +1,26 @@
+# Test 12: Offset addressing
+# Purpose:
+#   - Tests LOAD and STORE offset(base) syntax
+#   - Uses a base register loaded from memory
+#   - Store address is R2 + 2
+#
+# Data:
+#   memory[15] = 100, so R2 becomes 100
+#   memory[105] = 11, loaded using 5(R2)
+#   final store writes to memory[102]
+#
+# Important:
+#   The offset is small and legal, but the final address can still be larger.
+#   All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 15 100
+MEM 105 11
+
+PROGRAM
+LOAD R2, 15(R0)
+LOAD R3, 5(R2)
+ADD R4, R3, R3
+STORE R4, 2(R2)
+END

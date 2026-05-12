@@ -1,0 +1,21 @@
+# Test 6: BEQ label, branch NOT taken
+# Purpose:
+#   - Tests label parsing for BEQ
+#   - Tests always-not-taken predictor when prediction is correct
+#   - R1 != R2, so branch should not jump to equalLabel
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 0 5
+MEM 4 8
+
+PROGRAM
+LOAD R1, 0(R0)
+LOAD R2, 4(R0)
+BEQ R1, R2, equalLabel
+ADD R3, R1, R2
+STORE R3, 12(R0)
+equalLabel: AND R4, R1, R2
+END

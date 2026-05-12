@@ -1,0 +1,34 @@
+May 2: Started Project 2 planning and Types/Utils scaffolding
+	Read through the project description and divided responsibilities with the team
+	Created the initial Types.h file with Op enum, UnitConfig, HardwareConfig, Instruction, Program, DynamicInstruction, and ReservationStation structs
+	Created Utils.h and Utils.cpp with tokenizeAssemblyLine, parseReg, parseInteger, trim, and upper helper functions
+
+May 4: Worked on the parser structure
+	Started Parser.cpp with the two-pass label-collection and instruction-encoding design
+	Implemented stripComments and isGoodLabelName helper functions
+	Added first-pass logic to collect labels and assign addresses starting from the START directive
+
+May 5: Continued parser implementation
+	Implemented parseInstructionLine for LOAD, STORE, ADD, SUB, AND, MUL, and BEQ
+	Added CALL and RET parsing with label resolution via parseIntegerOrLabel
+	Tested the parser on a simple hand-written assembly file and fixed offset range checking for LOAD and STORE
+
+May 7: Worked on the HARDWARE and MEM directive parsing
+	Implemented parseHardwareLine to support LOAD, STORE, BEQ, CALLRET, ADDSUB, AND, and MUL hardware overrides
+	Added the MEM and START directive handling inside parseProgram
+	Verified that the default HardwareConfig constructor in Types.cpp matched the project specification values
+
+May 9: Wrote Test 1 and Test 2 assembly programs
+	Created test1_arithmetic_memory.ft covering LOAD, STORE, ADD, SUB, AND, and MUL
+	Created test2_taken_branch_labels_variable_hardware.ft with a taken BEQ using a symbolic label and a reduced hardware block
+	Manually traced expected cycle counts for Test 1 and checked them against the simulator output
+
+May 11: Helped debug store timing and final report preparation
+	Helped trace the STORE hazard issue where stores were starting earlier than expected due to missing address dependency checks
+	Verified Test 1 and Test 2 outputs matched expected register file and memory values
+	Wrote the parser and utilities sections of the report and added the Test 1 and Test 2 result discussions
+
+May 12: Final cleanup and submission
+	Reviewed and cleaned all source files for consistent formatting and removed leftover debug prints
+	Wrote README notes explaining the input file format and how to compile and run the simulator
+	Packaged the submission zip with source, test, and report folders

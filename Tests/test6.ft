@@ -1,0 +1,30 @@
+# Test 9: CALL and RET with label
+# Purpose:
+#   - Tests CALL label parsing
+#   - Tests RET using R1 as return address
+#   - Tests that CALL/RET share the same configured functional unit
+#
+# Note:
+#   CALL stores PC+1 into R1, so this test avoids using R1 for data.
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 0 4
+MEM 1 5
+
+PROGRAM
+LOAD R2, 0(R0)
+LOAD R3, 1(R0)
+CALL multiplyRoutine
+STORE R4, 2(R0)
+BEQ R0, R0, finish
+
+multiplyRoutine:
+MUL R4, R2, R3
+RET
+
+finish:
+ADD R5, R4, R0
+END

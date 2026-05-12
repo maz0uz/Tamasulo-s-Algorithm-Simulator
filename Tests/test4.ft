@@ -1,0 +1,21 @@
+# Test 7: BEQ label, branch TAKEN
+# Purpose:
+#   - Tests branch misprediction with always-not-taken predictor
+#   - R1 == R2, so BEQ should jump to equalLabel
+#   - The ADD after the branch is on the predicted path and should be handled correctly by the simulator
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 0 7
+MEM 1 7
+
+PROGRAM
+LOAD R1, 0(R0)
+LOAD R2, 1(R0)
+BEQ R1, R2, equalLabel
+ADD R3, R0, R0
+STORE R3, 2(R0)
+equalLabel: STORE R1, 3(R0)
+END

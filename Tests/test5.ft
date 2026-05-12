@@ -1,0 +1,30 @@
+# Test 8: Loop using labels
+# Purpose:
+#   - Required style loop test
+#   - Tests repeated BEQ instructions and backward label branch
+#   - Counts R1 down by subtracting 1 until it reaches 0
+#
+# Data:
+#   memory[0] = starting counter
+#   memory[1] = one
+#   memory[2] = final result
+#
+# All LOAD/STORE offsets are in the legal -16..15 range.
+
+START 0
+
+MEM 0 3
+MEM 1 1
+
+PROGRAM
+LOAD R1, 0(R0)
+LOAD R2, 1(R0)
+
+loop:
+BEQ R1, R0, done
+SUB R1, R1, R2
+BEQ R0, R0, loop
+
+done:
+STORE R1, 2(R0)
+END
